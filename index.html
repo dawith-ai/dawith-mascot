@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DaWith Mascot Studio — 꽃잎 마스코트를 움직이고 내보내기</title>
+<meta name="description" content="DaWith 꽃잎 마스코트를 실시간으로 움직이고, 테마를 바꾸고, SVG·투명 PNG·HTML 임베드 코드로 내보내는 인터랙티브 스튜디오.">
+<meta name="theme-color" content="#FFFBF5">
+<meta property="og:title" content="DaWith Mascot Studio">
+<meta property="og:description" content="살아있는 꽃잎 마스코트 · 6가지 상태 · 3가지 테마 · SVG/PNG/임베드 내보내기">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF6EE'/%3E%3Cellipse cx='32' cy='12' rx='11' ry='17' fill='%23F7C9A6'/%3E%3Cellipse cx='52' cy='32' rx='17' ry='11' fill='%23AECDEB'/%3E%3Cellipse cx='32' cy='52' rx='11' ry='17' fill='%23C6B9E9'/%3E%3Cellipse cx='12' cy='32' rx='17' ry='11' fill='%23BDE1C0'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23FFFDFA'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./">
+    <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="32" cy="11" rx="10" ry="16" fill="#F7C9A6"/>
+      <ellipse cx="53" cy="32" rx="16" ry="10" fill="#AECDEB"/>
+      <ellipse cx="32" cy="53" rx="10" ry="16" fill="#C6B9E9"/>
+      <ellipse cx="11" cy="32" rx="16" ry="10" fill="#BDE1C0"/>
+      <circle cx="32" cy="32" r="13" fill="#FFFDFA"/>
+      <path d="M27 29c-2.6 3.2-1.4 6.4 1.6 6.4 2.6 0 3-2.4 1.6-3.6" fill="none" stroke="#8A6B60" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M33 33.4c.6-2.4 2.4-2 2.6.2.2 1.6 1.6 1.6 2-.2" fill="none" stroke="#8A6B60" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="brandText">
+      <strong>DaWith Mascot Studio</strong>
+      <span>꽃잎 하나하나가 살아있는 마스코트</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a href="#studio">스튜디오</a>
+    <a href="#states">표정</a>
+    <a href="#embed">임베드</a>
+    <a href="#about">만든 방식</a>
+  </nav>
+</header>
+
+<main id="studio" class="layout">
+
+  <section class="stageCard">
+    <div class="stage" id="stage">
+      <div class="stageGlow" aria-hidden="true"></div>
+      <dawith-mascot id="mascot" state="idle" theme="pastel" size="520" bg="off"
+                     label="DaWith 꽃잎 마스코트"></dawith-mascot>
+      <div class="stageTop">
+        <span class="pill" id="statePill">idle · 기본</span>
+        <button class="ghostBtn" id="cycleBtn" type="button" aria-pressed="false">
+          <span class="dot"></span> 상태 자동 순환
+        </button>
+      </div>
+      <p class="stageHint" id="stageHint">마우스를 움직이면 눈이 따라와요 · 클릭하면 말랑하게 반응해요</p>
+    </div>
+
+    <div class="underStage">
+      <div class="specRow">
+        <div class="spec"><span>상태</span><b id="specState">idle</b></div>
+        <div class="spec"><span>테마</span><b id="specTheme">pastel</b></div>
+        <div class="spec"><span>크기</span><b id="specSize">520 px</b></div>
+        <div class="spec"><span>형식</span><b>벡터 SVG · 의존성 0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+
+    <div class="group">
+      <div class="groupHead">
+        <h2>상태</h2>
+        <span class="hint">1 – 6 키</span>
+      </div>
+      <div class="stateGrid" id="stateGrid">
+        <button class="stateBtn on" data-state="idle" type="button">
+          <i class="sw" style="--c:#AECDEB"></i><span>기본</span><em>idle</em>
+        </button>
+        <button class="stateBtn" data-state="happy" type="button">
+          <i class="sw" style="--c:#F7C9A6"></i><span>반가움</span><em>happy</em>
+        </button>
+        <button class="stateBtn" data-state="thinking" type="button">
+          <i class="sw" style="--c:#C6B9E9"></i><span>생각 중</span><em>thinking</em>
+        </button>
+        <button class="stateBtn" data-state="working" type="button">
+          <i class="sw" style="--c:#BDE1C0"></i><span>자동화 중</span><em>working</em>
+        </button>
+        <button class="stateBtn" data-state="celebrate" type="button">
+          <i class="sw" style="--c:#F2A98C"></i><span>달성</span><em>celebrate</em>
+        </button>
+        <button class="stateBtn" data-state="sleep" type="button">
+          <i class="sw" style="--c:#9FB4D4"></i><span>휴식</span><em>sleep</em>
+        </button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="groupHead">
+        <h2>테마</h2>
+        <span class="hint">T 키로 전환</span>
+      </div>
+      <div class="themeRow" id="themeRow">
+        <button class="themeBtn on" data-theme="pastel" type="button">
+          <span class="swatches"><i style="background:#F7C9A6"></i><i style="background:#AECDEB"></i><i style="background:#C6B9E9"></i><i style="background:#BDE1C0"></i></span>
+          <span class="themeName">기본 파스텔</span>
+        </button>
+        <button class="themeBtn" data-theme="dark" type="button">
+          <span class="swatches dark"><i style="background:#FFB07A"></i><i style="background:#6FD0FF"></i><i style="background:#A78BFF"></i><i style="background:#69E6AE"></i></span>
+          <span class="themeName">다크 테크</span>
+        </button>
+        <button class="themeBtn" data-theme="paper" type="button">
+          <span class="swatches paper"><i style="background:#E7C096"></i><i style="background:#B2C5D6"></i><i style="background:#C3B3D4"></i><i style="background:#B8CFA9"></i></span>
+          <span class="themeName">웜 페이퍼</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="groupHead"><h2>크기</h2><span class="hint" id="sizeVal">360 px</span></div>
+      <input class="range" id="sizeRange" type="range" min="120" max="520" step="10" value="520" aria-label="마스코트 크기">
+      <label class="switch">
+        <input type="checkbox" id="bgToggle" checked>
+        <span class="track"><span class="knob"></span></span>
+        <span class="switchLabel">내보내기 배경 포함</span>
+      </label>
+    </div>
+
+    <div class="group">
+      <div class="groupHead"><h2>내보내기</h2><span class="hint">원클릭</span></div>
+      <div class="exportStack">
+        <button class="cta" id="dlSvg" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 18h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          SVG 다운로드 <em>벡터 원본</em>
+        </button>
+        <button class="cta soft" id="dlPng" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m4 16 4.4-4.4L13 16m3-2 1.6-1.6L20 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          투명 PNG <em>1024 × 1024</em>
+        </button>
+        <button class="cta soft" id="copyEmbed" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          임베드 코드 복사 <em>&lt;dawith-mascot&gt;</em>
+        </button>
+      </div>
+    </div>
+
+    <div class="group" id="embed">
+      <div class="groupHead"><h2>붙여넣기</h2><span class="hint">어디에나 1줄</span></div>
+      <pre class="code" id="snippet"></pre>
+      <p class="fine">위 코드를 페이지에 붙이면 이 상태 그대로 살아 움직여요.</p>
+    </div>
+
+  </aside>
+</main>
+
+<section class="gallery" id="states">
+  <div class="galleryHead">
+    <h2>여섯 가지 표정</h2>
+    <p>같은 마스코트가 상태 값 하나로 이렇게 달라집니다</p>
+  </div>
+  <div class="galleryRow">
+    <figure><dawith-mascot state="idle" theme="pastel" size="182" bg="off"></dawith-mascot><figcaption><b>idle</b>기본</figcaption></figure>
+    <figure><dawith-mascot state="happy" theme="pastel" size="182" bg="off"></dawith-mascot><figcaption><b>happy</b>반가움</figcaption></figure>
+    <figure><dawith-mascot state="thinking" theme="pastel" size="182" bg="off"></dawith-mascot><figcaption><b>thinking</b>생각 중</figcaption></figure>
+    <figure><dawith-mascot state="working" theme="pastel" size="182" bg="off"></dawith-mascot><figcaption><b>working</b>자동화 중</figcaption></figure>
+    <figure><dawith-mascot state="celebrate" theme="pastel" size="182" bg="off"></dawith-mascot><figcaption><b>celebrate</b>달성</figcaption></figure>
+    <figure><dawith-mascot state="sleep" theme="pastel" size="182" bg="off"></dawith-mascot><figcaption><b>sleep</b>휴식</figcaption></figure>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>만든 방식</h2>
+  <div class="aboutGrid">
+    <article>
+      <h3>오픈소스 두 엔진의 동작 원리</h3>
+      <p><a href="https://github.com/victoriawu-77/blob-atelier" target="_blank" rel="noopener">blob-atelier</a>의 스프링 스쿼시·얼굴 구체 위의 시선 투영·깜빡임 스케줄과,
+      <a href="https://github.com/0oooh/open-mascot-studio" target="_blank" rel="noopener">open-mascot-studio</a>의 표정 크로스페이드·마이크로 사카드를 옮겨
+      이 마스코트의 물리와 시선에 그대로 적용했습니다. <a href="https://github.com/neka-nat/kugutu" target="_blank" rel="noopener">kugutu</a>의 아바타 리깅(부위별 슬롯 구동)에서 볼터치·손·꽃잎의 파츠 분리 방식을 참고했습니다.</p>
+    </article>
+    <article>
+      <h3>DaWith 고유의 캐릭터</h3>
+      <p>CI의 살구·하늘·연두·연보라 4색 꽃잎을 등 뒤로 세우고, 가슴에 새긴 <b>Dw</b> 모노그램, 양옆에 두 손을 둔 오리지널 실루엣.
+      상태마다 눈·입·손·꽃잎이 함께 움직이고, 꽃잎은 저마다 다른 박자로 흔들립니다.</p>
+    </article>
+    <article>
+      <h3>가져다 쓰는 곳</h3>
+      <p><code>&lt;dawith-mascot&gt;</code> 한 줄이면 유튜브 썸네일·굿즈 시안·<code>sudangcalc.com</code>·<code>welfare-hub.site</code> 어디든 붙습니다.
+      의존성 0, 번들 없이 <code>dawith-mascot.js</code> 파일 하나로 동작합니다.</p>
+    </article>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>© DaWith · MIT License</span>
+  <span class="footSep">·</span>
+  <span>Character &amp; studio: original work. Motion model credited above.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./dawith-mascot.js"></script>
+<script src="./studio.js"></script>
+</body>
+</html>
